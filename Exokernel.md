@@ -1,4 +1,4 @@
-# Operating System Design**
+# Operating System Design
 * OS Design
   1. What kind of system calls?
   2. What abstractions?
