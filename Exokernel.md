@@ -29,19 +29,19 @@
   * Demand Paging
   * Share physical memory for executables and libraries
 ## Big abstraction: File and directories
- * Kernel is in charge of file management,disk layout,etc.
- * Simple interface: file descriptors for I/O
-  *no specialized I/O
- * Permissions per a file or a directory
+* Kernel is in charge of file management,disk layout,etc.
+* Simple interface: file descriptors for I/O
+   * no specialized I/O
+* Permissions per a file or a directory
 
-**Monolithic Kernel: Pros and Cons**
+## Monolithic Kernel: Pros and Cons**
 * Pros
- * easy for subsystems to cooperate
- * all codes run with kernel priveledges
-*Cons
- * complex
- * 3rd party device drivers
- * too big abstraction (?)
+  * easy for subsystems to cooperate
+  * all codes run with kernel priveledges
+* Cons
+  * complex
+  * 3rd party device drivers
+  * too big abstraction (?)
 
 ## Too Big Abstraction
 * Abstraction may be too big/general than needed -> slow
@@ -93,7 +93,7 @@
   * no page table support
   * only(larger) TLB
 * Kernel manages TLB
-    * OnTLB fault, kernel adds a new TLB entry covering the faulting virtual address.
+    * On TLB fault, kernel adds a new TLB entry covering the faulting virtual address.
 
 ## Exokernel: App-level Memory Management
 * Kernel exposes:
@@ -106,7 +106,7 @@
 * Upcalls (kernel -> app)
     * PageFault (va,info)
 
-# Exokernel: App-level Momery Management
+# Exokernel: App-level Memory Management
 * What if we run out of physical pages?
    * Kernel asks an app to give up a page.
    * An app decides which page to give up.
@@ -116,5 +116,59 @@
    *  DeAllocPage (pa)
 * Nice kernel and bad app
   * kernel may force ....
+
+## Exokernel : App-level Memory Management
+* Kernel keeps track of:
+  * who owns
+  * wo has access to it
+  * which mappings it uses
+* Q: Can a kernel do less than this?
+
+## Usecase
+* A database manages in-memory page caches
+
+## Exokernel: App-level CPU Management
+
+* Resource: CPU
+* Syscalls (app->kernel)
+  * Yield() gives up CPU
+* Upcalls (kernel -> app)
+  * PleaseYield()
+  * Resume()
+* Appdecides how to yield/resume
+  * OnPleaseYield, app saves registers
+  * OnResure, app restores registers
+* Nice kernel and badd app
+  * Cut next quota
+  * or forcefully preempt(upcall, you are about to be killed)
+## Usecase
+* PleaseYield() in the middle of a critical section
+* App yields after releasing a lock
+## Exokernel: App-level IPC Management
+* Syscalls (app -> kernel)
+  * Yield (process)
+* Upcalls (kernel -> app)
+  * IPCRecieve()
+* Scheduling
+  * App1 schedules App2
+* Message passing
+  * App1 leaves registers along
+  * App2 gets all registers from app1
+
+## Exokernel : Peformance
+* Fast traps
+  * trap path doesn't save (most) registers
+* Fast upcalls
+  * no need to restore registers
+* Protected calls to IPC
+  * message passing through registers
+* Map some (read-only) kernel structures to user space
+## Exokernel: Lessons
+* Custom abstraction
+* Much of kernel can be implemented in user level
+  * Decompose ...
+* Library OS
+
+
 
 
