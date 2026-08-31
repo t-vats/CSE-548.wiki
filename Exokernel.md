@@ -39,8 +39,35 @@
  * easy for subsystems to cooperate
  * all codes run with kernel priveledges
 *Cons
- *complex
- *3rd party device drivers
+ * complex
+ * 3rd party device drivers
  * too big abstraction (?)
+
+##Too Big Abstraction
+*Abstraction may be too big/general than needed -> slow
+*Context switch
+ * Process may know it does not use some(e.g, floating-point) regs
+ *kernel (blindly)save/restore all registers
+* Disk Layout
+ * Database may want to lay out data as a B-tree on a raw disk
+ * Kernel does not expose block input output interface
+ * Kernel only exposes read(), write(), etc.
+
+# Monolithic Kernel <-> Microkernel
+* Much small kernel
+ * Mostly basic IPC layer + some scheduling and virtual memory
+* Traditional OS services are offered as processess (servers)
+
+![alt](url)
+
+##Microkernel: Lessons
+* A small kernel == a fast IPC layer
+ * OS servuce processes
+ * New user-level servers example X server
+* Pros: Modularity
+* Cons : May be hard to do cross module optimization
+* 1st gen: [Mach](https://www.cs.cmu.edu/afs/cs/project/mach/public/www/mach.html) by Richard Rashid and Avie Tevanian
+ * later, Mach + BSD -> NeXT -> MacOS
+* 2nd gen: L4 [mu-kernal](http://os.inf.tu-dresden.de/L4/overview.html)
 
 
