@@ -1,11 +1,11 @@
 # Operating System Design
 * OS Design
-  1. What kind of system calls?
-  2. What abstractions?
+  * What kind of system calls?
+  * What abstractions?
 * OS architectures 
-  1. Monolithic Kernel (traditional)
-  2. Microkernel
-  3. Exokernel (today's paper)
+  * Monolithic Kernel (traditional)
+  * Microkernel
+  * Exokernel (today's paper)
 
 # Monolithic Kernel
 1. one big program
@@ -34,7 +34,7 @@
    * no specialized I/O
 * Permissions per a file or a directory
 
-## Monolithic Kernel: Pros and Cons**
+## Monolithic Kernel: Pros and Cons
 * Pros
   * easy for subsystems to cooperate
   * all codes run with kernel priveledges
